@@ -1,0 +1,19 @@
+# Core data stack
+duckdb          # embedded SQL database; pipeline in .sql files
+pandas          # tabular manipulation for modeling layer
+numpy           # numeric ops; pulled in by pandas/sklearn anyway, listed explicitly
+scipy           # distributions, CIs, statistical tests
+
+# Modeling
+scikit-learn    # logistic regression, GBM, calibration, metrics
+statsmodels     # odds ratios + 95% CIs from the logistic fit
+
+# API
+fastapi         # /predict endpoint
+uvicorn         # ASGI server to run FastAPI locally
+
+# Testing
+pytest          # test runner
+
+# Utilities
+python-dotenv   # load config (e.g. paths) from .env
