@@ -3,6 +3,7 @@ duckdb          # embedded SQL database; pipeline in .sql files
 pandas          # tabular manipulation for modeling layer
 numpy           # numeric ops; pulled in by pandas/sklearn anyway, listed explicitly
 scipy           # distributions, CIs, statistical tests
+xlrd            # read the UCI .xls file
 
 # Modeling
 scikit-learn    # logistic regression, GBM, calibration, metrics

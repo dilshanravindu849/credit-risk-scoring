@@ -1,10 +1,10 @@
 # Credit Risk Scoring
 
-The project calculates credit risk scores and loan default status based on the German Credit dataset. It uses features such as age, loan duration, job, and credit amount to produce a binary label (good/bad). The predicted probability is the main output: it is checked against observed default rates (calibration) before being converted into a final decision with a cost-sensitive threshold. This matters because accepting a bad applicant can cause roughly 5 times more damage than rejecting a good applicant. The project includes a SQL cleaning pipeline, a logistic scorecard with odds ratios and confidence intervals, a GBM comparison, a fairness audit, survival analysis, a FastAPI scoring endpoint, and a Power BI dashboard.
+The project predicts credit card default risk using the Default of Credit Card Clients dataset. It uses features such as age, sex, credit limit, repayment status, and six months of bill and payment history to produce a binary label (default / no default). The predicted probability is the main output: it is checked against observed default rates (calibration) before being converted into a final decision with a cost-sensitive threshold. The dataset has no built-in cost matrix, so we assume a 5:1 cost ratio — approving a defaulter costs roughly 5 times more than rejecting a good applicant — and report a sensitivity sweep over alternative ratios. The project includes a SQL cleaning pipeline, a logistic scorecard with odds ratios and confidence intervals, a GBM comparison, a fairness audit, discrete-time survival analysis of time to first delinquency, a FastAPI scoring endpoint, and a Power BI dashboard.
 
 ## Status
 
-v0.1 in progress (vacation sprint)
+v0.1 in progress (vacation sprint) 
 
 ## Stack
 
@@ -12,7 +12,7 @@ Python, DuckDB + SQL, scikit-learn, statsmodels, FastAPI, Docker, GitHub Actions
 
 ## Data
 
-German Credit (Statlog), UCI Machine Learning Repository. 1,000 rows, 20 features, 70/30 good/bad split, built-in 5:1 cost matrix.
+Default of Credit Card Clients, UCI Machine Learning Repository (CC BY 4.0). 30,000 rows, 23 features, 78/22 no-default/default split, six months of repayment status, bill amounts, and payment amounts. No built-in cost matrix; a 5:1 cost ratio is assumed with a sensitivity sweep.
 
 ## Project Structure
 
